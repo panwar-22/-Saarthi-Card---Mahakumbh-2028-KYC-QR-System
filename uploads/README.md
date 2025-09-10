@@ -1,7 +1,7 @@
 # 🎯 Saarthi Card - Mahakumbh 2028 KYC QR System
 
 ## 📂 Public Code Repository
-**GitHub Repository**: [https://github.com/YOUR_USERNAME/mahakumbh-2028-kyc-system](https://github.com/YOUR_USERNAME/mahakumbh-2028-kyc-system)
+**GitHub Repository**: [https://github.com/YOUR_USERNAME/mahakumbh-2028-kyc-system](https://github.com/panwar-22/-Saarthi-Card---Mahakumbh-2028-KYC-QR-System/tree/main/uploads)
 *(Replace YOUR_USERNAME with your actual GitHub username)*
 
 ---
