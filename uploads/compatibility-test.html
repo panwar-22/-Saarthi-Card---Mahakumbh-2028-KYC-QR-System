@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saarthi Card - Compatibility Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .test-item.pass {
+            background: #f0f9ff;
+            border-color: #22c55e;
+        }
+        .test-item.fail {
+            background: #fef2f2;
+            border-color: #ef4444;
+        }
+        .test-item.warning {
+            background: #fffbeb;
+            border-color: #f59e0b;
+        }
+        .status {
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .status.pass {
+            background: #22c55e;
+            color: white;
+        }
+        .status.fail {
+            background: #ef4444;
+            color: white;
+        }
+        .status.warning {
+            background: #f59e0b;
+            color: white;
+        }
+        .qr-test {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        .qr-test canvas {
+            margin: 10px;
+            border: 1px solid #ddd;
+        }
+        .instructions {
+            background: #e0f2fe;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #0369a1;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Saarthi Card Compatibility Test</h1>
+        <p>This page tests your system's compatibility with the Saarthi Card QR code functionality.</p>
+
+        <div class="instructions">
+            <h3>📋 How to Use This Test</h3>
+            <ol>
+                <li>Review the compatibility results below</li>
+                <li>Test QR code generation and scanning</li>
+                <li>Check camera access permissions</li>
+                <li>Verify browser capabilities</li>
+            </ol>
+        </div>
+
+        <h2>System Compatibility Results</h2>
+        <div id="compatibilityResults"></div>
+
+        <div class="qr-test">
+            <h3>QR Code Generation Test</h3>
+            <p>Testing QR code generation capabilities...</p>
+            <div id="qrGenerationTest"></div>
+        </div>
+
+        <div class="qr-test">
+            <h3>Camera Access Test</h3>
+            <p>Testing camera access for QR scanning...</p>
+            <video id="testVideo" width="320" height="240" style="display: none;"></video>
+            <div id="cameraTestResults"></div>
+            <button id="testCameraBtn" onclick="testCamera()">Test Camera Access</button>
+        </div>
+
+        <div class="instructions">
+            <h3>💡 Recommendations</h3>
+            <div id="recommendations"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
+
+    <script>
+        // Compatibility Test Results
+        const tests = [
+            {
+                name: 'Modern Browser Support',
+                test: () => {
+                    const features = [
+                        'Promise' in window,
+                        'fetch' in window,
+                        'localStorage' in window,
+                        'JSON' in window
+                    ];
+                    return features.every(f => f);
+                }
+            },
+            {
+                name: 'QR Code Generation (qrcode.js)',
+                test: () => typeof QRCode !== 'undefined'
+            },
+            {
+                name: 'QR Code Scanning (jsQR)',
+                test: () => typeof jsQR !== 'undefined'
+            },
+            {
+                name: 'Advanced QR Scanner (qr-scanner)',
+                test: () => typeof QrScanner !== 'undefined'
+            },
+            {
+                name: 'Camera API Support',
+                test: () => navigator.mediaDevices && navigator.mediaDevices.getUserMedia
+            },
+            {
+                name: 'HTTPS/SSL Support',
+                test: () => location.protocol === 'https:' || location.hostname === 'localhost'
+            },
+            {
+                name: 'Canvas Support',
+                test: () => {
+                    const canvas = document.createElement('canvas');
+                    return !!(canvas.getContext && canvas.getContext('2d'));
+                }
+            },
+            {
+                name: 'File Upload Support',
+                test: () => {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    return input.type === 'file';
+                }
+            }
+        ];
+
+        function runCompatibilityTests() {
+            const resultsContainer = document.getElementById('compatibilityResults');
+            let html = '';
+
+            tests.forEach(test => {
+                let result;
+                let status;
+                let statusClass;
+
+                try {
+                    result = test.test();
+                    if (result === true) {
+                        status = 'PASS';
+                        statusClass = 'pass';
+                    } else {
+                        status = 'FAIL';
+                        statusClass = 'fail';
+                    }
+                } catch (error) {
+                    status = 'FAIL';
+                    statusClass = 'fail';
+                    result = false;
+                }
+
+                html += `
+                    <div class="test-item ${statusClass}">
+                        <span>${test.name}</span>
+                        <span class="status ${statusClass}">${status}</span>
+                    </div>
+                `;
+            });
+
+            resultsContainer.innerHTML = html;
+        }
+
+        function testQRGeneration() {
+            const container = document.getElementById('qrGenerationTest');
+            
+            try {
+                // Test basic QR generation
+                QRCode.toCanvas('Test QR Code', { width: 200 }, (err, canvas) => {
+                    if (err) {
+                        container.innerHTML = '<p style="color: red;">❌ QR Generation Failed: ' + err.message + '</p>';
+                    } else {
+                        container.innerHTML = '<p style="color: green;">✅ QR Generation Working</p>';
+                        container.appendChild(canvas);
+                    }
+                });
+
+                // Test data encoding
+                const testData = { test: 'data', timestamp: Date.now() };
+                const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(testData))));
+                
+                QRCode.toCanvas(encoded, { width: 150 }, (err, canvas) => {
+                    if (!err) {
+                        const label = document.createElement('p');
+                        label.textContent = 'Encoded Data Test:';
+                        label.style.fontSize = '12px';
+                        label.style.color = '#666';
+                        container.appendChild(label);
+                        container.appendChild(canvas);
+                    }
+                });
+
+            } catch (error) {
+                container.innerHTML = '<p style="color: red;">❌ QR Generation Error: ' + error.message + '</p>';
+            }
+        }
+
+        async function testCamera() {
+            const button = document.getElementById('testCameraBtn');
+            const results = document.getElementById('cameraTestResults');
+            const video = document.getElementById('testVideo');
+            
+            button.disabled = true;
+            button.textContent = 'Testing...';
+            results.innerHTML = '<p>Testing camera access...</p>';
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { 
+                        facingMode: 'environment',
+                        width: { ideal: 640 },
+                        height: { ideal: 480 }
+                    }
+                });
+
+                video.srcObject = stream;
+                video.style.display = 'block';
+                video.play();
+
+                results.innerHTML = `
+                    <p style="color: green;">✅ Camera Access Successful</p>
+                    <p>Camera is working. You can scan QR codes!</p>
+                    <button onclick="stopCameraTest()">Stop Camera Test</button>
+                `;
+
+            } catch (error) {
+                console.error('Camera test error:', error);
+                let errorMessage = 'Camera access failed. ';
+                
+                if (error.name === 'NotAllowedError') {
+                    errorMessage += 'Please allow camera access and refresh the page.';
+                } else if (error.name === 'NotFoundError') {
+                    errorMessage += 'No camera found on this device.';
+                } else if (error.name === 'NotSupportedError') {
+                    errorMessage += 'Camera not supported on this device.';
+                } else {
+                    errorMessage += 'Error: ' + error.message;
+                }
+
+                results.innerHTML = `<p style="color: red;">❌ ${errorMessage}</p>`;
+            }
+
+            button.disabled = false;
+            button.textContent = 'Test Camera Access';
+        }
+
+        function stopCameraTest() {
+            const video = document.getElementById('testVideo');
+            if (video.srcObject) {
+                const tracks = video.srcObject.getTracks();
+                tracks.forEach(track => track.stop());
+                video.srcObject = null;
+                video.style.display = 'none';
+            }
+            document.getElementById('cameraTestResults').innerHTML = '<p>Camera test stopped.</p>';
+        }
+
+        function generateRecommendations() {
+            const recommendations = document.getElementById('recommendations');
+            let html = '<ul>';
+
+            // Check specific issues and provide recommendations
+            if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+                html += '<li><strong>HTTPS Required:</strong> Camera access requires HTTPS. Please use HTTPS or localhost.</li>';
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                html += '<li><strong>Camera Not Supported:</strong> Your browser doesn\'t support camera access. Try using Chrome, Firefox, or Safari.</li>';
+            }
+
+            if (typeof QRCode === 'undefined') {
+                html += '<li><strong>QR Generation Failed:</strong> QR code library failed to load. Check your internet connection.</li>';
+            }
+
+            if (typeof jsQR === 'undefined') {
+                html += '<li><strong>QR Scanning Failed:</strong> QR scanning library failed to load. Check your internet connection.</li>';
+            }
+
+            // General recommendations
+            html += '<li><strong>Best Browsers:</strong> Chrome, Firefox, Safari, or Edge (latest versions)</li>';
+            html += '<li><strong>Mobile:</strong> Works best on Android Chrome and iOS Safari</li>';
+            html += '<li><strong>Permissions:</strong> Allow camera access when prompted</li>';
+            html += '<li><strong>Lighting:</strong> Ensure good lighting for QR code scanning</li>';
+
+            html += '</ul>';
+            recommendations.innerHTML = html;
+        }
+
+        // Run all tests when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            runCompatibilityTests();
+            testQRGeneration();
+            generateRecommendations();
+        });
+    </script>
+</body>
+</html>
+

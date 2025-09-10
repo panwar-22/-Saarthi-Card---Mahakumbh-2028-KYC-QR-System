@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saarthi Card KYC System</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="container">
+          <div class="header-content">
+            <h1 class="app-title">Saarthi Card KYC System</h1>
+            <div class="language-toggle">
+              <button class="btn btn--sm language-btn active" data-lang="en">
+                English
+              </button>
+              <button class="btn btn--sm language-btn" data-lang="hi">
+                हिंदी
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation Tabs -->
+      <nav class="app-nav">
+        <div class="container">
+          <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="enrollment">
+              <span class="nav-tab-icon">📝</span>
+              <span class="nav-tab-text" data-key="nav_enrollment"
+                >Enrollment</span
+              >
+            </button>
+            <button class="nav-tab" data-tab="reader">
+              <span class="nav-tab-icon">📷</span>
+              <span class="nav-tab-text" data-key="nav_reader">QR Reader</span>
+            </button>
+
+            <button class="nav-tab" data-tab="demo">
+              <span class="nav-tab-icon">🎯</span>
+              <span class="nav-tab-text" data-key="nav_demo">Demo</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="app-main">
+        <div class="container">
+          <!-- Enrollment Section -->
+          <section id="enrollment" class="tab-content active">
+            <div class="section-header">
+              <h2 data-key="enrollment_title">Enrollment</h2>
+              <p data-key="enrollment_subtitle">
+                Register your KYC information to generate a secure QR code
+              </p>
+            </div>
+
+            <div class="enrollment-layout">
+              <div class="enrollment-form-container">
+                <form id="enrollmentForm" class="enrollment-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="fullName"
+                        data-key="form_name"
+                        >Full Name *</label
+                      >
+                      <input
+                        type="text"
+                        id="fullName"
+                        class="form-control"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="aadhaar"
+                        data-key="form_aadhaar"
+                        >Aadhaar Number *</label
+                      >
+                      <input
+                        type="text"
+                        id="aadhaar"
+                        class="form-control"
+                        pattern="[0-9]{12}"
+                        maxlength="12"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="dateOfBirth"
+                        data-key="form_dob"
+                        >Date of Birth *</label
+                      >
+                      <input
+                        type="date"
+                        id="dateOfBirth"
+                        class="form-control"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="gender"
+                        data-key="form_gender"
+                        >Gender *</label
+                      >
+                      <select id="gender" class="form-control" required>
+                        <option value="" data-key="form_select">
+                          Select Gender
+                        </option>
+                        <option value="male" data-key="form_male">Male</option>
+                        <option value="female" data-key="form_female">
+                          Female
+                        </option>
+                        <option value="other" data-key="form_other">
+                          Other
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label
+                      class="form-label"
+                      for="address"
+                      data-key="form_address"
+                      >Address *</label
+                    >
+                    <textarea
+                      id="address"
+                      class="form-control"
+                      rows="3"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="phone"
+                        data-key="form_phone"
+                        >Phone Number *</label
+                      >
+                      <input
+                        type="tel"
+                        id="phone"
+                        class="form-control"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="email"
+                        data-key="form_email"
+                        >Email</label
+                      >
+                      <input type="email" id="email" class="form-control" />
+                    </div>
+                  </div>
+
+                  <!-- Mahakumbh 2028 Registration Details (inlined) -->
+                  <div class="section-divider">
+                    <h3 data-key="mahakumbh_title">
+                      Mahakumbh 2028 Registration Details
+                    </h3>
+                    <p class="muted" data-key="mahakumbh_subtitle">
+                      Complete your Mahakumbh registration details
+                    </p>
+                  </div>
+
+                  <div class="form-group">
+                    <label
+                      class="form-label"
+                      for="registrationType"
+                      data-key="registration_type"
+                      >Registration Type *</label
+                    >
+                    <select id="registrationType" class="form-control" required>
+                      <option value="devotee" data-key="type_devotee">
+                        Devotee
+                      </option>
+                      <option value="volunteer" data-key="type_volunteer">
+                        Volunteer
+                      </option>
+                      <option value="vendor" data-key="type_vendor">
+                        Vendor
+                      </option>
+                      <option value="media" data-key="type_media">Media</option>
+                    </select>
+                  </div>
+
+                  <div class="section-divider">
+                    <h3 data-key="emergency_contact">
+                      Emergency Contact Information
+                    </h3>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="emergencyName"
+                        data-key="emergency_name"
+                        >Emergency Contact Name *</label
+                      >
+                      <input
+                        type="text"
+                        id="emergencyName"
+                        class="form-control"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="emergencyPhone"
+                        data-key="emergency_phone"
+                        >Emergency Contact Phone *</label
+                      >
+                      <input
+                        type="tel"
+                        id="emergencyPhone"
+                        class="form-control"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label
+                      class="form-label"
+                      for="emergencyRelation"
+                      data-key="emergency_relation"
+                      >Relation to Emergency Contact *</label
+                    >
+                    <input
+                      type="text"
+                      id="emergencyRelation"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+
+                  <div class="file-upload-section">
+                    <div class="form-group">
+                      <label class="form-label" data-key="form_photo"
+                        >Photo Upload *</label
+                      >
+                      <div class="file-upload-area" id="photoUpload">
+                        <div class="upload-icon">📷</div>
+                        <p data-key="upload_photo">Click or drag photo here</p>
+                        <input
+                          type="file"
+                          id="photoFile"
+                          accept="image/*"
+                          required
+                          hidden
+                        />
+                      </div>
+                      <div class="upload-preview" id="photoPreview"></div>
+                    </div>
+                  </div>
+
+                  <div class="form-actions">
+                    <button
+                      type="button"
+                      class="btn btn--secondary"
+                      id="clearForm"
+                      data-key="btn_clear"
+                    >
+                      Clear Form
+                    </button>
+                    <button
+                      type="submit"
+                      class="btn btn--primary"
+                      id="generateQRBtn"
+                      data-key="btn_generate"
+                    >
+                      Generate QR Code
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="qr-display-container">
+                <div class="card qr-card hidden" id="qrCard">
+                  <div class="card__body">
+                    <h3 data-key="qr_generated">Generated QR Code</h3>
+                    <div class="qr-code-display" id="qrCodeDisplay"></div>
+                    <div class="qr-actions">
+                      <button
+                        class="btn btn--outline btn--sm"
+                        id="downloadQR"
+                        data-key="btn_download"
+                      >
+                        Download QR
+                      </button>
+                      <button
+                        class="btn btn--outline btn--sm"
+                        id="shareQR"
+                        data-key="btn_share"
+                      >
+                        Share
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- QR Reader Section -->
+          <section id="reader" class="tab-content">
+            <div class="section-header">
+              <h2 data-key="reader_title">QR Code Reader</h2>
+              <p data-key="reader_subtitle">
+                Scan or paste QR code data to verify KYC information
+              </p>
+            </div>
+
+            <div class="reader-layout">
+              <div class="scanner-container">
+                <div class="card">
+                  <div class="card__body">
+                    <h3 data-key="scanner_title">Camera Scanner</h3>
+                    <div class="camera-container">
+                      <video
+                        id="qrVideo"
+                        class="qr-video"
+                        playsinline
+                        muted
+                      ></video>
+                      <div class="scanner-overlay">
+                        <div class="scanner-frame"></div>
+                      </div>
+                      <canvas id="qrCanvas" style="display: none"></canvas>
+                    </div>
+                    <div class="scanner-controls">
+                      <button
+                        class="btn btn--primary"
+                        id="startCamera"
+                        data-key="btn_start_camera"
+                      >
+                        Start Camera
+                      </button>
+                      <button
+                        class="btn btn--secondary hidden"
+                        id="stopCamera"
+                        data-key="btn_stop_camera"
+                      >
+                        Stop Camera
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scan Result Display -->
+                <div class="card hidden" id="scanResultContainer">
+                  <div class="card__body">
+                    <h3 data-key="scan_result_title">Scan Result</h3>
+                    <div
+                      id="scanResultDetails"
+                      class="scan-result-details"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card__body">
+                    <h3 data-key="manual_title">Manual Input & File Upload</h3>
+
+                    <!-- QR Image Upload -->
+                    <div class="form-group">
+                      <label class="form-label" for="qrImageUpload"
+                        >Upload QR Code Image</label
+                      >
+                      <div
+                        class="file-upload-area"
+                        id="qrUploadArea"
+                        style="margin-bottom: 15px"
+                      >
+                        <div class="upload-icon">📷</div>
+                        <p>Click or drag QR code image here</p>
+                        <input
+                          type="file"
+                          id="qrImageUpload"
+                          accept="image/*"
+                          hidden
+                        />
+                      </div>
+                      <div class="upload-preview" id="qrImagePreview"></div>
+                    </div>
+
+                    <!-- Manual Text Input -->
+                    <div class="form-group">
+                      <label
+                        class="form-label"
+                        for="manualQR"
+                        data-key="manual_label"
+                        >Or Paste QR Code Data</label
+                      >
+                      <textarea
+                        id="manualQR"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Paste QR code data here..."
+                        data-key-placeholder="manual_placeholder"
+                      ></textarea>
+                    </div>
+
+                    <button
+                      class="btn btn--primary btn--full-width"
+                      id="processManualQR"
+                      data-key="btn_process"
+                    >
+                      Process QR Data
+                    </button>
+                    <button
+                      class="btn btn--secondary btn--full-width"
+                      id="testQRData"
+                      style="margin-top: 10px"
+                    >
+                      🧪 Test with Sample QR
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="results-container">
+                <div class="card results-card hidden" id="resultsCard">
+                  <div class="card__body">
+                    <h3 data-key="results_title">Verification Results</h3>
+                    <div id="resultsContent"></div>
+                    <div class="verification-actions">
+                      <button
+                        class="btn btn--primary"
+                        id="simulateFingerprint"
+                        data-key="btn_fingerprint"
+                      >
+                        Simulate Fingerprint
+                      </button>
+                      <div class="status hidden" id="verificationStatus"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Demo Section -->
+          <section id="demo" class="tab-content">
+            <div class="section-header">
+              <h2 data-key="demo_title">Demo</h2>
+              <p data-key="demo_subtitle">
+                Test the system with pre-generated sample QR codes
+              </p>
+            </div>
+
+            <div class="demo-grid">
+              <div class="card demo-instructions">
+                <div class="card__body">
+                  <h3 data-key="instructions_title">How to Use</h3>
+                  <ol class="instructions-list">
+                    <li data-key="instruction_1">
+                      Click on any sample QR code below
+                    </li>
+                    <li data-key="instruction_2">
+                      The system will automatically process the QR data
+                    </li>
+                    <li data-key="instruction_3">
+                      View the decrypted KYC information
+                    </li>
+                    <li data-key="instruction_4">
+                      Test fingerprint simulation
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <div id="demoQRCodes" class="demo-qr-grid"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text" data-key="loading">Processing...</p>
+      </div>
+
+      <!-- Voice Control -->
+      <button
+        class="voice-control-btn"
+        id="voiceControl"
+        title="Voice Guidance"
+      >
+        <span class="voice-icon">🔊</span>
+      </button>
+    </div>
+
+    <script>
+      // Translation System
+      const TranslationSystem = {
+        currentLanguage: "en",
+
+        translations: {
+          en: {
+            // Navigation
+            nav_enrollment: "Enrollment",
+            nav_reader: "QR Reader",
+            nav_demo: "Demo",
+
+            // Enrollment section
+            enrollment_title: "Enrollment",
+            enrollment_subtitle:
+              "Register your KYC information to generate a secure QR code",
+            form_name: "Full Name *",
+            form_aadhaar: "Aadhaar Number *",
+            form_dob: "Date of Birth *",
+            form_gender: "Gender *",
+            form_select: "Select Gender",
+            form_male: "Male",
+            form_female: "Female",
+            form_other: "Other",
+            form_address: "Address *",
+            form_phone: "Phone Number *",
+            form_email: "Email",
+            form_photo: "Photo Upload *",
+            upload_photo: "Click or drag photo here",
+
+            // Mahakumbh section
+            mahakumbh_title: "Mahakumbh 2028 Registration Details",
+            mahakumbh_subtitle: "Complete your Mahakumbh registration details",
+            registration_type: "Registration Type *",
+            type_devotee: "Devotee",
+            type_volunteer: "Volunteer",
+            type_vendor: "Vendor",
+            type_media: "Media",
+            emergency_contact: "Emergency Contact Information",
+            emergency_name: "Emergency Contact Name *",
+            emergency_phone: "Emergency Contact Phone *",
+            emergency_relation: "Relation to Emergency Contact *",
+
+            // Buttons
+            btn_clear: "Clear Form",
+            btn_generate: "Generate QR Code",
+            btn_download: "Download QR",
+            btn_share: "Share",
+
+            // QR Reader section
+            reader_title: "QR Code Reader",
+            reader_subtitle:
+              "Scan or paste QR code data to verify KYC information",
+            scanner_title: "Camera Scanner",
+            btn_start_camera: "Start Camera",
+            btn_stop_camera: "Stop Camera",
+            scan_result_title: "Scan Result",
+            manual_title: "Manual Input & File Upload",
+            manual_label: "Or Paste QR Code Data",
+            btn_process: "Process QR Data",
+            results_title: "Verification Results",
+            btn_fingerprint: "Simulate Fingerprint",
+
+            // Demo section
+            demo_title: "Demo",
+            demo_subtitle: "Test the system with pre-generated sample QR codes",
+
+            // QR Generated
+            qr_generated: "Generated QR Code",
+
+            // Loading
+            loading: "Processing...",
+
+            // Placeholders
+            manual_placeholder: "Paste QR code data here...",
+          },
+
+          hi: {
+            // Navigation
+            nav_enrollment: "पंजीकरण",
+            nav_reader: "क्यूआर रीडर",
+            nav_demo: "डेमो",
+
+            // Enrollment section
+            enrollment_title: "पंजीकरण",
+            enrollment_subtitle:
+              "सुरक्षित क्यूआर कोड जनरेट करने के लिए अपनी केवाईसी जानकारी पंजीकृत करें",
+            form_name: "पूरा नाम *",
+            form_aadhaar: "आधार नंबर *",
+            form_dob: "जन्म तिथि *",
+            form_gender: "लिंग *",
+            form_select: "लिंग चुनें",
+            form_male: "पुरुष",
+            form_female: "महिला",
+            form_other: "अन्य",
+            form_address: "पता *",
+            form_phone: "फोन नंबर *",
+            form_email: "ईमेल",
+            form_photo: "फोटो अपलोड *",
+            upload_photo: "फोटो के लिए यहाँ क्लिक करें या खींचें",
+
+            // Mahakumbh section
+            mahakumbh_title: "महाकुंभ 2028 पंजीकरण विवरण",
+            mahakumbh_subtitle: "महाकुंभ पंजीकरण विवरण पूरा करें",
+            registration_type: "पंजीकरण प्रकार *",
+            type_devotee: "भक्त",
+            type_volunteer: "स्वयंसेवक",
+            type_vendor: "विक्रेता",
+            type_media: "मीडिया",
+            emergency_contact: "आपातकालीन संपर्क जानकारी",
+            emergency_name: "आपातकालीन संपर्क नाम *",
+            emergency_phone: "आपातकालीन संपर्क फोन *",
+            emergency_relation: "आपातकालीन संपर्क से संबंध *",
+
+            // Buttons
+            btn_clear: "फॉर्म साफ़ करें",
+            btn_generate: "क्यूआर कोड जनरेट करें",
+            btn_download: "डाउनलोड करें",
+            btn_share: "साझा करें",
+
+            // QR Reader section
+            reader_title: "क्यूआर कोड रीडर",
+            reader_subtitle:
+              "केवाईसी जानकारी सत्यापित करने के लिए क्यूआर कोड स्कैन करें या पेस्ट करें",
+            scanner_title: "कैमरा स्कैनर",
+            btn_start_camera: "कैमरा शुरू करें",
+            btn_stop_camera: "कैमरा बंद करें",
+            scan_result_title: "स्कैन परिणाम",
+            manual_title: "मैन्युअल इनपुट और फ़ाइल अपलोड",
+            manual_label: "या क्यूआर कोड डेटा पेस्ट करें",
+            btn_process: "क्यूआर डेटा प्रोसेस करें",
+            results_title: "सत्यापन परिणाम",
+            btn_fingerprint: "फिंगरप्रिंट सिमुलेट करें",
+
+            // Demo section
+            demo_title: "डेमो",
+            demo_subtitle:
+              "पूर्व-जनरेट किए गए नमूना क्यूआर कोड के साथ सिस्टम का परीक्षण करें",
+
+            // QR Generated
+            qr_generated: "जनरेट किया गया क्यूआर कोड",
+
+            // Loading
+            loading: "प्रसंस्करण...",
+
+            // Placeholders
+            manual_placeholder: "यहाँ क्यूआर कोड डेटा पेस्ट करें...",
+          },
+        },
+
+        init() {
+          console.log("Initializing Translation System...");
+          this.setupLanguageButtons();
+          this.updateLanguage();
+        },
+
+        setupLanguageButtons() {
+          const languageButtons = document.querySelectorAll(".language-btn");
+          languageButtons.forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.preventDefault();
+              const lang = btn.getAttribute("data-lang");
+              if (lang && lang !== this.currentLanguage) {
+                this.switchLanguage(lang);
+              }
+            });
+          });
+        },
+
+        switchLanguage(lang) {
+          console.log(`Switching language to: ${lang}`);
+          this.currentLanguage = lang;
+
+          // Update active button
+          document.querySelectorAll(".language-btn").forEach((btn) => {
+            btn.classList.remove("active");
+            if (btn.getAttribute("data-lang") === lang) {
+              btn.classList.add("active");
+            }
+          });
+
+          // Show visual feedback
+          this.showLanguageChangeNotification(lang);
+
+          this.updateLanguage();
+        },
+
+        showLanguageChangeNotification(lang) {
+          const langName = lang === "en" ? "English" : "हिंदी";
+
+          // Create notification
+          const notification = document.createElement("div");
+          notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 10000;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+          `;
+          notification.textContent = `Language switched to ${langName}`;
+
+          document.body.appendChild(notification);
+
+          // Remove after 2 seconds
+          setTimeout(() => {
+            notification.style.opacity = "0";
+            notification.style.transform = "translateY(-20px)";
+            setTimeout(() => {
+              if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+              }
+            }, 300);
+          }, 2000);
+        },
+
+        updateLanguage() {
+          console.log(`Updating UI to language: ${this.currentLanguage}`);
+          const translations = this.translations[this.currentLanguage];
+
+          if (!translations) {
+            console.error(
+              `No translations found for language: ${this.currentLanguage}`
+            );
+            return;
+          }
+
+          // Update all elements with data-key attribute
+          document.querySelectorAll("[data-key]").forEach((element) => {
+            const key = element.getAttribute("data-key");
+            const translation = translations[key];
+
+            if (translation) {
+              // Handle different element types
+              if (element.tagName === "INPUT" && element.type === "submit") {
+                element.value = translation;
+              } else if (
+                element.tagName === "INPUT" &&
+                element.hasAttribute("placeholder")
+              ) {
+                element.placeholder = translation;
+              } else if (
+                element.tagName === "TEXTAREA" &&
+                element.hasAttribute("placeholder")
+              ) {
+                element.placeholder = translation;
+              } else {
+                element.textContent = translation;
+              }
+            } else {
+              console.warn(`No translation found for key: ${key}`);
+            }
+          });
+
+          // Handle elements with data-key-placeholder attribute
+          document
+            .querySelectorAll("[data-key-placeholder]")
+            .forEach((element) => {
+              const key = element.getAttribute("data-key-placeholder");
+              const translation = translations[key];
+
+              if (translation) {
+                element.placeholder = translation;
+              } else {
+                console.warn(
+                  `No placeholder translation found for key: ${key}`
+                );
+              }
+            });
+
+          console.log(`Language updated to ${this.currentLanguage}`);
+        },
+
+        translate(key) {
+          const translations = this.translations[this.currentLanguage];
+          return translations && translations[key] ? translations[key] : key;
+        },
+      };
+
+      // Initialize translation system when DOM is loaded
+      document.addEventListener("DOMContentLoaded", function () {
+        TranslationSystem.init();
+      });
+
+      // Photo upload: open file dialog on click and show preview
+      (function () {
+        const uploadArea = document.getElementById("photoUpload");
+        const fileInput = document.getElementById("photoFile");
+        const preview = document.getElementById("photoPreview");
+        const placeholderHTML = uploadArea ? uploadArea.innerHTML : "";
+
+        if (!uploadArea || !fileInput) return;
+
+        // Open file chooser when clicking the upload area
+        uploadArea.addEventListener("click", function () {
+          fileInput.click();
+        });
+
+        // Add drag and drop support
+        ["dragenter", "dragover"].forEach((evt) => {
+          uploadArea.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.classList.add("dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach((evt) => {
+          uploadArea.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.classList.remove("dragover");
+          });
+        });
+        uploadArea.addEventListener("drop", (e) => {
+          const files = e.dataTransfer.files;
+          if (files && files[0]) {
+            fileInput.files = files;
+            handleSelectedFile(files[0]);
+          }
+        });
+
+        // When a file is chosen, show a preview and keep it for form submit
+        fileInput.addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleSelectedFile(file);
+        });
+
+        function handleSelectedFile(file) {
+          // Validate basic type
+          if (!file.type.startsWith("image/")) {
+            uploadArea.classList.add("error");
+            preview.textContent = "Please select a valid image file.";
+            return;
+          }
+          uploadArea.classList.remove("error");
+          // Render a simple file card with name/size and actions
+          const bytesToKb = (b) => Math.round(b / 102.4) / 10; // one decimal
+
+          const wrapper = document.createElement("div");
+          wrapper.style.display = "flex";
+          wrapper.style.alignItems = "center";
+          wrapper.style.justifyContent = "space-between";
+          wrapper.style.width = "100%";
+          wrapper.style.gap = "12px";
+
+          const left = document.createElement("div");
+          left.style.display = "flex";
+          left.style.alignItems = "center";
+          left.style.gap = "12px";
+
+          const icon = document.createElement("span");
+          icon.textContent = "🖼️";
+          icon.style.fontSize = "20px";
+
+          const meta = document.createElement("div");
+          meta.innerHTML = `<div style="font-weight:500;">${file.name}</div>
+                              <div style="color:#64748b;font-size:12px;">${
+                                file.type
+                              } · ${bytesToKb(file.size)} KB</div>`;
+
+          left.appendChild(icon);
+          left.appendChild(meta);
+
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "8px";
+
+          const changeBtn = document.createElement("button");
+          changeBtn.type = "button";
+          changeBtn.className = "btn btn--outline btn--sm";
+          changeBtn.textContent = "Change";
+          changeBtn.addEventListener("click", () => fileInput.click());
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "btn btn--secondary btn--sm";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", () => {
+            fileInput.value = "";
+            uploadArea.innerHTML = placeholderHTML;
+          });
+
+          actions.appendChild(changeBtn);
+          actions.appendChild(removeBtn);
+
+          wrapper.appendChild(left);
+          wrapper.appendChild(actions);
+
+          // Clear placeholder content and insert file card
+          uploadArea.innerHTML = "";
+          uploadArea.appendChild(wrapper);
+
+          // Also clear any existing external preview area, if present
+          if (preview) preview.innerHTML = "";
+        }
+      })();
+
+      // Enrollment → Generate QR Code
+      (function () {
+        const form = document.getElementById("enrollmentForm");
+        if (!form) return;
+
+        const loading = document.getElementById("loadingOverlay");
+        const qrCard = document.getElementById("qrCard");
+        const qrDisplay = document.getElementById("qrCodeDisplay");
+        const btnDownload = document.getElementById("downloadQR");
+        const btnShare = document.getElementById("shareQR");
+
+        function showLoading() {
+          if (loading) loading.classList.remove("hidden");
+        }
+        function hideLoading() {
+          if (loading) loading.classList.add("hidden");
+        }
+
+        function collectFormData() {
+          const data = {
+            fullName: document.getElementById("fullName")?.value?.trim() || "",
+            aadhaar: document.getElementById("aadhaar")?.value?.trim() || "",
+            dateOfBirth: document.getElementById("dateOfBirth")?.value || "",
+            gender: document.getElementById("gender")?.value || "",
+            address: document.getElementById("address")?.value?.trim() || "",
+            phone: document.getElementById("phone")?.value?.trim() || "",
+            email: document.getElementById("email")?.value?.trim() || "",
+            // Mahakumbh fields
+            registrationType:
+              document.getElementById("registrationType")?.value || "",
+            emergencyName:
+              document.getElementById("emergencyName")?.value?.trim() || "",
+            emergencyPhone:
+              document.getElementById("emergencyPhone")?.value?.trim() || "",
+            emergencyRelation:
+              document.getElementById("emergencyRelation")?.value?.trim() || "",
+          };
+
+          // Validate required fields
+          const requiredFields = [
+            "fullName",
+            "aadhaar",
+            "dateOfBirth",
+            "gender",
+            "phone",
+          ];
+          for (const field of requiredFields) {
+            if (!data[field]) {
+              return {
+                error: `Please fill in the ${field
+                  .replace(/([A-Z])/g, " $1")
+                  .toLowerCase()} field`,
+              };
+            }
+          }
+
+          // Validate Aadhaar format
+          if (data.aadhaar && !/^\d{12}$/.test(data.aadhaar)) {
+            return { error: "Please enter a valid 12-digit Aadhaar number" };
+          }
+
+          // Validate phone format
+          if (data.phone && !/^\d{10}$/.test(data.phone)) {
+            return { error: "Please enter a valid 10-digit phone number" };
+          }
+
+          // Validate emergency phone if provided
+          if (data.emergencyPhone && !/^\d{10}$/.test(data.emergencyPhone)) {
+            return {
+              error: "Please enter a valid 10-digit emergency contact number",
+            };
+          }
+
+          return { value: data };
+        }
+
+        function encodePayload(obj) {
+          // Include all registration information with compact keys
+          const compact = {
+            // Basic KYC Info
+            n: obj.fullName,
+            a: obj.aadhaar,
+            d: obj.dateOfBirth,
+            g: obj.gender,
+            r: obj.address,
+            p: obj.phone,
+            e: obj.email,
+
+            // Mahakumbh Registration Info
+            rt: obj.registrationType,
+
+            // Emergency Contact Info
+            en: obj.emergencyName,
+            ep: obj.emergencyPhone,
+            er: obj.emergencyRelation,
+
+            // Metadata
+            t: Date.now(),
+            v: "1.0", // Version for future compatibility
+          };
+          const json = JSON.stringify(compact);
+          return btoa(unescape(encodeURIComponent(json)));
+        }
+
+        // Demo data generator for instant QR creation
+        function generateRandomDemoData() {
+          const firstNames = [
+            "Aarav",
+            "Vihaan",
+            "Vivaan",
+            "Ananya",
+            "Diya",
+            "Isha",
+            "Myra",
+            "Advait",
+            "Aanya",
+            "Kabir",
+          ];
+          const lastNames = [
+            "Sharma",
+            "Verma",
+            "Gupta",
+            "Patel",
+            "Iyer",
+            "Kumar",
+            "Singh",
+            "Das",
+            "Mehta",
+            "Rao",
+          ];
+          const genders = ["male", "female", "other"];
+          const streets = [
+            "MG Road",
+            "Ring Road",
+            "Station Road",
+            "Temple Street",
+            "Market Road",
+            "Lakeview",
+          ];
+          const cities = [
+            "Prayagraj",
+            "Lucknow",
+            "Kanpur",
+            "Varanasi",
+            "Noida",
+            "Ghaziabad",
+          ];
+
+          function rand(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+          }
+          function pad(n) {
+            return n.toString().padStart(2, "0");
+          }
+          const year = 1970 + Math.floor(Math.random() * 30);
+          const month = pad(1 + Math.floor(Math.random() * 12));
+          const day = pad(1 + Math.floor(Math.random() * 28));
+          const dob = `${year}-${month}-${day}`;
+          const phone = String(
+            6000000000 + Math.floor(Math.random() * 3999999999)
+          );
+          const aadhaar = String(
+            100000000000 + Math.floor(Math.random() * 899999999999)
+          );
+          const fullName = `${rand(firstNames)} ${rand(lastNames)}`;
+          const email = `${fullName
+            .toLowerCase()
+            .replace(/\s+/g, "")}@example.com`;
+          const address = `${Math.floor(Math.random() * 200) + 1}, ${rand(
+            streets
+          )}, ${rand(cities)}, India`;
+
+          return {
+            fullName,
+            aadhaar,
+            dateOfBirth: dob,
+            gender: rand(genders),
+            address,
+            phone,
+            email,
+          };
+        }
+
+        function renderQR(qrText) {
+          return new Promise((resolve, reject) => {
+            if (!qrDisplay) return reject(new Error("QR container missing"));
+            qrDisplay.innerHTML = "";
+            try {
+              // Use qrcodejs library loaded via CDN
+              const qrCode = new QRCode(qrDisplay, {
+                text: qrText,
+                width: 200,
+                height: 200,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.L,
+              });
+
+              // Get the canvas element that was created
+              setTimeout(() => {
+                const canvas = qrDisplay.querySelector("canvas");
+                if (canvas) {
+                  resolve(canvas);
+                } else {
+                  reject(new Error("Canvas not found"));
+                }
+              }, 100);
+            } catch (e) {
+              reject(e);
+            }
+          });
+        }
+
+        // Compress image before upload to speed up processing
+        async function compressImageIfNeeded(file) {
+          try {
+            if (!file || !file.type.startsWith("image/")) return null;
+            // Skip tiny images
+            if (file.size <= 200 * 1024) return file;
+
+            const bitmap = await createImageBitmap(file);
+            const maxDim = 1000;
+            const scale = Math.min(
+              1,
+              maxDim / Math.max(bitmap.width, bitmap.height)
+            );
+            const targetW = Math.max(1, Math.round(bitmap.width * scale));
+            const targetH = Math.max(1, Math.round(bitmap.height * scale));
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+            const quality = 0.7;
+            const mime = file.type.includes("png") ? "image/jpeg" : file.type;
+            const blob = await new Promise((resolve) =>
+              canvas.toBlob(resolve, mime, quality)
+            );
+            if (!blob) return file;
+            return new File(
+              [blob],
+              file.name.replace(/\.(png|jpeg|jpg)$/i, ".jpg"),
+              { type: mime }
+            );
+          } catch (e) {
+            return file; // On any error, return original
+          }
+        }
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          showLoading();
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+
+          try {
+            // Collect form data and validate
+            const formDataResult = collectFormData();
+            if (formDataResult.error) {
+              alert(formDataResult.error);
+              return;
+            }
+
+            // Generate QR code from actual form data
+            const formData = formDataResult.value;
+            const encoded = encodePayload(formData);
+            const canvas = await renderQR(encoded);
+            if (qrCard) qrCard.classList.remove("hidden");
+
+            if (btnDownload) {
+              btnDownload.onclick = function () {
+                const link = document.createElement("a");
+                const fileName = `saarthi-kyc-${formData.fullName
+                  .replace(/\s+/g, "-")
+                  .toLowerCase()}.png`;
+                link.download = fileName;
+                link.href = canvas.toDataURL("image/png");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              };
+            }
+
+            if (btnShare) {
+              btnShare.onclick = async function () {
+                const dataUrl = canvas.toDataURL("image/png");
+                try {
+                  const res = await fetch(dataUrl);
+                  const blob = await res.blob();
+                  const file = new File([blob], "saarthi-kyc-qr.png", {
+                    type: "image/png",
+                  });
+                  if (
+                    navigator.share &&
+                    navigator.canShare({ files: [file] })
+                  ) {
+                    await navigator.share({
+                      files: [file],
+                      title: "Saarthi KYC QR Code",
+                      text: `KYC QR Code for ${formData.fullName}`,
+                    });
+                  } else {
+                    window.open(dataUrl, "_blank");
+                  }
+                } catch (error) {
+                  window.open(dataUrl, "_blank");
+                }
+              };
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Failed to generate QR code. Please try again.");
+          } finally {
+            hideLoading();
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        });
+      })();
+
+      // Demo QR Codes Generation
+      (function () {
+        const demoContainer = document.getElementById("demoQRCodes");
+        if (!demoContainer) return;
+
+        // Sample data for demo
+        const demoData = [
+          {
+            name: "John Doe",
+            aadhaar: "123456789012",
+            dateOfBirth: "1990-01-15",
+            gender: "male",
+            phone: "9876543210",
+            email: "john@example.com",
+          },
+          {
+            name: "Jane Smith",
+            aadhaar: "987654321098",
+            dateOfBirth: "1985-05-20",
+            gender: "female",
+            phone: "8765432109",
+            email: "jane@example.com",
+          },
+          {
+            name: "Raj Kumar",
+            aadhaar: "112233445566",
+            dateOfBirth: "1992-12-10",
+            gender: "male",
+            phone: "7654321098",
+            email: "raj@example.com",
+          },
+        ];
+
+        // Generate demo QR codes
+        demoData.forEach((data, index) => {
+          const demoCard = document.createElement("div");
+          demoCard.className = "card demo-qr-card";
+
+          const compactData = {
+            n: data.name,
+            a: data.aadhaar,
+            d: data.dateOfBirth,
+            g: data.gender,
+            p: data.phone,
+            e: data.email,
+            t: Date.now(),
+          };
+
+          const encodedData = btoa(
+            unescape(encodeURIComponent(JSON.stringify(compactData)))
+          );
+
+          demoCard.innerHTML = `
+                <div class="card__body">
+                    <h4>Demo ${index + 1}: ${data.name}</h4>
+                    <div class="demo-qr-container" id="demoQR${index}"></div>
+                    <button class="btn btn--outline btn--sm demo-scan-btn" data-qr-data="${encodedData}">
+                        Test This QR
+                    </button>
+                </div>
+            `;
+
+          demoContainer.appendChild(demoCard);
+
+          // Generate QR code for this demo
+          setTimeout(() => {
+            const qrContainer = document.getElementById(`demoQR${index}`);
+            if (qrContainer) {
+              QRCode.toCanvas(
+                encodedData,
+                { width: 150, errorCorrectionLevel: "M" },
+                (err, canvas) => {
+                  if (!err && canvas) {
+                    qrContainer.appendChild(canvas);
+                  }
+                }
+              );
+            }
+          }, 100);
+        });
+
+        // Add click handlers for demo QR codes
+        demoContainer.addEventListener("click", function (e) {
+          if (e.target.classList.contains("demo-scan-btn")) {
+            const qrData = e.target.getAttribute("data-qr-data");
+            if (qrData) {
+              // Switch to reader tab and process the QR
+              const readerTab = document.querySelector('[data-tab="reader"]');
+              if (readerTab) {
+                readerTab.click();
+
+                // Process the QR data after a short delay
+                setTimeout(() => {
+                  const manualInput = document.getElementById("manualQR");
+                  if (manualInput) {
+                    manualInput.value = qrData;
+                    const processBtn =
+                      document.getElementById("processManualQR");
+                    if (processBtn) {
+                      processBtn.click();
+                    }
+                  }
+                }, 500);
+              }
+            }
+          }
+        });
+      })();
+
+      // Tab Navigation
+      (function () {
+        const tabs = document.querySelectorAll(".nav-tab");
+        const contents = document.querySelectorAll(".tab-content");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const targetTab = this.getAttribute("data-tab");
+
+            // Update active tab
+            tabs.forEach((t) => t.classList.remove("active"));
+            this.classList.add("active");
+
+            // Update active content
+            contents.forEach((content) => {
+              content.classList.remove("active");
+              if (content.id === targetTab) {
+                content.classList.add("active");
+              }
+            });
+          });
+        });
+      })();
+
+      // Clear form functionality
+      (function () {
+        const clearBtn = document.getElementById("clearForm");
+        const form = document.getElementById("enrollmentForm");
+
+        if (clearBtn && form) {
+          clearBtn.addEventListener("click", function () {
+            form.reset();
+            const qrCard = document.getElementById("qrCard");
+            if (qrCard) {
+              qrCard.classList.add("hidden");
+            }
+            const photoUpload = document.getElementById("photoUpload");
+            if (photoUpload) {
+              photoUpload.innerHTML = `
+                        <div class="upload-icon">📷</div>
+                        <p data-key="upload_photo">Click or drag photo here</p>
+                        <input type="file" id="photoFile" accept="image/*" required hidden>
+                    `;
+            }
+          });
+        }
+      })();
+
+      // QR Code Scanner functionality
+      (function () {
+        console.log("Initializing QR Scanner...");
+
+        const startCameraBtn = document.getElementById("startCamera");
+        const stopCameraBtn = document.getElementById("stopCamera");
+        const qrVideo = document.getElementById("qrVideo");
+        const qrCanvas = document.getElementById("qrCanvas");
+        const manualQRInput = document.getElementById("manualQR");
+        const processManualQRBtn = document.getElementById("processManualQR");
+        const scanResultContainer = document.getElementById(
+          "scanResultContainer"
+        );
+        const scanResultDetails = document.getElementById("scanResultDetails");
+        const resultsCard = document.getElementById("resultsCard");
+        const resultsContent = document.getElementById("resultsContent");
+
+        let scanInterval = null;
+
+        // Debug: Check if all elements exist
+        console.log("QR Scanner Elements:", {
+          startCameraBtn: !!startCameraBtn,
+          stopCameraBtn: !!stopCameraBtn,
+          qrVideo: !!qrVideo,
+          qrCanvas: !!qrCanvas,
+          manualQRInput: !!manualQRInput,
+          processManualQRBtn: !!processManualQRBtn,
+          scanResultContainer: !!scanResultContainer,
+          scanResultDetails: !!scanResultDetails,
+          resultsCard: !!resultsCard,
+          resultsContent: !!resultsContent,
+        });
+
+        if (!startCameraBtn || !stopCameraBtn || !qrVideo || !qrCanvas) {
+          console.error("Missing required QR scanner elements");
+          return;
+        }
+
+        // Start camera scanning
+        startCameraBtn.addEventListener("click", function () {
+          startQRScanner();
+        });
+
+        // Stop camera scanning
+        stopCameraBtn.addEventListener("click", function () {
+          stopQRScanner();
+        });
+
+        // Process manual QR input
+        if (processManualQRBtn && manualQRInput) {
+          processManualQRBtn.addEventListener("click", function () {
+            const qrData = manualQRInput.value.trim();
+            if (qrData) {
+              processQRData(qrData);
+            } else {
+              alert("Please paste QR code data first");
+            }
+          });
+        }
+
+        // QR Image Upload functionality
+        const qrUploadArea = document.getElementById("qrUploadArea");
+        const qrImageUpload = document.getElementById("qrImageUpload");
+        const qrImagePreview = document.getElementById("qrImagePreview");
+
+        if (qrUploadArea && qrImageUpload) {
+          // Click to upload
+          qrUploadArea.addEventListener("click", function () {
+            qrImageUpload.click();
+          });
+
+          // Drag and drop
+          ["dragenter", "dragover"].forEach((evt) => {
+            qrUploadArea.addEventListener(evt, (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              qrUploadArea.classList.add("dragover");
+            });
+          });
+
+          ["dragleave", "drop"].forEach((evt) => {
+            qrUploadArea.addEventListener(evt, (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              qrUploadArea.classList.remove("dragover");
+            });
+          });
+
+          qrUploadArea.addEventListener("drop", (e) => {
+            const files = e.dataTransfer.files;
+            if (files && files[0]) {
+              processQRImage(files[0]);
+            }
+          });
+
+          // File input change
+          qrImageUpload.addEventListener("change", function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (file) {
+              processQRImage(file);
+            }
+          });
+        }
+
+        function processQRImage(file) {
+          if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image file.");
+            return;
+          }
+
+          console.log("Processing QR image:", file.name);
+
+          // Show preview
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            if (qrImagePreview) {
+              qrImagePreview.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                  <img src="${e.target.result}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 3px;">
+                  <div>
+                    <div style="font-weight: 500;">${file.name}</div>
+                    <div style="font-size: 12px; color: #666;">Processing...</div>
+                  </div>
+                </div>
+              `;
+            }
+
+            // Process the image to extract QR code
+            extractQRFromImage(e.target.result, file.name);
+          };
+          reader.readAsDataURL(file);
+        }
+
+        function extractQRFromImage(imageSrc, fileName) {
+          const img = new Image();
+          img.onload = function () {
+            try {
+              // Create canvas to process the image
+              const canvas = document.createElement("canvas");
+              const ctx = canvas.getContext("2d");
+
+              canvas.width = img.width;
+              canvas.height = img.height;
+              ctx.drawImage(img, 0, 0);
+
+              // Get image data
+              const imageData = ctx.getImageData(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+              );
+
+              // Use jsQR to detect QR code
+              if (typeof jsQR !== "undefined") {
+                const code = jsQR(
+                  imageData.data,
+                  imageData.width,
+                  imageData.height
+                );
+
+                if (code) {
+                  console.log("QR code found in image:", code.data);
+
+                  // Update preview with success
+                  if (qrImagePreview) {
+                    qrImagePreview.querySelector(
+                      "div:last-child div:last-child"
+                    ).textContent = "QR Code Found!";
+                    qrImagePreview.querySelector(
+                      "div:last-child div:last-child"
+                    ).style.color = "#28a745";
+                  }
+
+                  // Process the QR data
+                  processQRData(code.data);
+                } else {
+                  console.log("No QR code found in image");
+
+                  // Update preview with error
+                  if (qrImagePreview) {
+                    qrImagePreview.querySelector(
+                      "div:last-child div:last-child"
+                    ).textContent = "No QR Code Found";
+                    qrImagePreview.querySelector(
+                      "div:last-child div:last-child"
+                    ).style.color = "#dc3545";
+                  }
+
+                  alert(
+                    "No QR code found in the uploaded image. Please try a clearer image."
+                  );
+                }
+              } else {
+                console.error("jsQR library not loaded");
+                alert(
+                  "QR scanning library not loaded. Please refresh the page."
+                );
+              }
+            } catch (error) {
+              console.error("Error processing QR image:", error);
+              alert("Error processing image: " + error.message);
+            }
+          };
+
+          img.onerror = function () {
+            console.error("Failed to load image");
+            alert("Failed to load the selected image.");
+          };
+
+          img.src = imageSrc;
+        }
+
+        // Test QR data functionality
+        const testQRBtn = document.getElementById("testQRData");
+        if (testQRBtn && manualQRInput) {
+          testQRBtn.addEventListener("click", function () {
+            // Generate sample data and encode it the same way as the form
+            const sampleData = {
+              fullName: "John Doe",
+              aadhaar: "123456789012",
+              dateOfBirth: "1990-01-15",
+              gender: "male",
+              address: "123 Main Street, New Delhi",
+              phone: "9876543210",
+              email: "john.doe@example.com",
+              registrationType: "devotee",
+              emergencyName: "Jane Doe",
+              emergencyPhone: "9876543211",
+              emergencyRelation: "Spouse",
+            };
+
+            // Encode it the same way as the form does
+            const compact = {
+              n: sampleData.fullName,
+              a: sampleData.aadhaar,
+              d: sampleData.dateOfBirth,
+              g: sampleData.gender,
+              r: sampleData.address,
+              p: sampleData.phone,
+              e: sampleData.email,
+              rt: sampleData.registrationType,
+              en: sampleData.emergencyName,
+              ep: sampleData.emergencyPhone,
+              er: sampleData.emergencyRelation,
+              t: Date.now(),
+              v: "1.0",
+            };
+
+            const json = JSON.stringify(compact);
+            const encoded = btoa(unescape(encodeURIComponent(json)));
+
+            console.log("Generated test data:", compact);
+            console.log("Encoded test data:", encoded);
+
+            // Put it in the manual input and process it
+            manualQRInput.value = encoded;
+            processQRData(encoded);
+          });
+        }
+
+        function startQRScanner() {
+          console.log("Starting QR Scanner...");
+
+          // Check for camera support
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            alert(
+              "Your browser does not support camera access. Please use a modern browser like Chrome, Firefox, or Safari."
+            );
+            return;
+          }
+
+          // Check if we're on HTTPS (required for camera access)
+          if (
+            location.protocol !== "https:" &&
+            location.hostname !== "localhost" &&
+            location.hostname !== "127.0.0.1"
+          ) {
+            alert(
+              "Camera access requires HTTPS. Please access this page via HTTPS or localhost."
+            );
+            return;
+          }
+
+          const constraints = {
+            video: {
+              facingMode: { ideal: "environment" }, // Prefer back camera
+              width: { ideal: 640 },
+              height: { ideal: 480 },
+            },
+          };
+
+          navigator.mediaDevices
+            .getUserMedia(constraints)
+            .then(function (stream) {
+              console.log("Camera access granted");
+
+              qrVideo.srcObject = stream;
+              qrVideo.setAttribute("playsinline", true); // Required for iOS
+
+              qrVideo.onloadedmetadata = function () {
+                qrVideo
+                  .play()
+                  .then(() => {
+                    console.log("Video playing");
+                    startCameraBtn.classList.add("hidden");
+                    stopCameraBtn.classList.remove("hidden");
+
+                    // Start scanning after video is ready
+                    setTimeout(startScanning, 500);
+                  })
+                  .catch((err) => {
+                    console.error("Video play error:", err);
+                    alert("Failed to start video: " + err.message);
+                  });
+              };
+            })
+            .catch(function (error) {
+              console.error("Camera access error:", error);
+              let errorMsg = "Failed to access camera: ";
+
+              if (error.name === "NotAllowedError") {
+                errorMsg +=
+                  "Permission denied. Please allow camera access and try again.";
+              } else if (error.name === "NotFoundError") {
+                errorMsg += "No camera found on this device.";
+              } else if (error.name === "NotSupportedError") {
+                errorMsg += "Camera not supported by this browser.";
+              } else {
+                errorMsg += error.message;
+              }
+
+              alert(errorMsg);
+            });
+        }
+
+        function startScanning() {
+          if (!qrVideo || qrVideo.readyState !== qrVideo.HAVE_ENOUGH_DATA) {
+            console.log("Video not ready, retrying...");
+            setTimeout(startScanning, 100);
+            return;
+          }
+
+          console.log("Starting QR code scanning...");
+
+          // Set up canvas for scanning
+          if (!qrCanvas) {
+            console.error("QR Canvas not found");
+            return;
+          }
+
+          const context = qrCanvas.getContext("2d");
+
+          scanInterval = setInterval(() => {
+            if (qrVideo.readyState === qrVideo.HAVE_ENOUGH_DATA) {
+              // Set canvas size to match video
+              qrCanvas.width = qrVideo.videoWidth;
+              qrCanvas.height = qrVideo.videoHeight;
+
+              // Draw video frame to canvas
+              context.drawImage(qrVideo, 0, 0, qrCanvas.width, qrCanvas.height);
+
+              // Get image data
+              const imageData = context.getImageData(
+                0,
+                0,
+                qrCanvas.width,
+                qrCanvas.height
+              );
+
+              try {
+                // Use jsQR to detect QR code
+                if (typeof jsQR !== "undefined") {
+                  const code = jsQR(
+                    imageData.data,
+                    imageData.width,
+                    imageData.height,
+                    {
+                      inversionAttempts: "dontInvert",
+                    }
+                  );
+
+                  if (code) {
+                    console.log("QR code detected:", code.data);
+                    clearInterval(scanInterval);
+                    scanInterval = null;
+                    stopQRScanner();
+                    processQRData(code.data);
+                  }
+                } else {
+                  console.error("jsQR library not loaded");
+                  clearInterval(scanInterval);
+                  alert(
+                    "QR scanning library not loaded. Please refresh the page."
+                  );
+                }
+              } catch (error) {
+                console.error("QR scanning error:", error);
+              }
+            }
+          }, 150); // Scan every 150ms for better performance
+        }
+
+        function stopQRScanner() {
+          console.log("Stopping QR Scanner...");
+
+          if (qrVideo && qrVideo.srcObject) {
+            qrVideo.srcObject.getTracks().forEach((track) => {
+              track.stop();
+              console.log("Stopped camera track:", track.kind);
+            });
+            qrVideo.srcObject = null;
+          }
+
+          if (scanInterval) {
+            clearInterval(scanInterval);
+            scanInterval = null;
+            console.log("Cleared scan interval");
+          }
+
+          if (startCameraBtn) startCameraBtn.classList.remove("hidden");
+          if (stopCameraBtn) stopCameraBtn.classList.add("hidden");
+        }
+
+        function processQRData(qrData) {
+          console.log("Raw QR Data:", qrData);
+
+          try {
+            // First check if it's already JSON (for testing)
+            let decodedData;
+            try {
+              decodedData = JSON.parse(qrData);
+              console.log("QR data was already JSON:", decodedData);
+            } catch (e) {
+              // If not JSON, try to decode as base64
+              decodedData = decodeQRData(qrData);
+              console.log("Decoded QR data:", decodedData);
+            }
+
+            displayScannedData(decodedData);
+            showVerificationResults(decodedData);
+          } catch (error) {
+            console.error("QR processing error:", error);
+
+            // Show the raw data for debugging
+            if (scanResultContainer && scanResultDetails) {
+              scanResultDetails.innerHTML = `
+                <div class="error-info">
+                  <h4>❌ QR Decode Error</h4>
+                  <p><strong>Error:</strong> ${error.message}</p>
+                  <p><strong>Raw Data:</strong></p>
+                  <textarea readonly style="width:100%; height:100px; font-family:monospace; font-size:12px;">${qrData}</textarea>
+                  <p><em>This might be a different QR code format or corrupted data.</em></p>
+                </div>
+              `;
+              scanResultContainer.classList.remove("hidden");
+            }
+          }
+        }
+
+        function decodeQRData(data) {
+          try {
+            console.log(
+              "Attempting to decode base64 data:",
+              data.substring(0, 50) + "..."
+            );
+
+            // Try different decoding methods
+            let jsonStr;
+
+            // Method 1: Direct base64 decode
+            try {
+              jsonStr = atob(data);
+              console.log(
+                "Method 1 - Direct atob result:",
+                jsonStr.substring(0, 100)
+              );
+            } catch (e) {
+              console.log("Method 1 failed:", e.message);
+
+              // Method 2: URI decode then base64
+              try {
+                jsonStr = decodeURIComponent(escape(atob(data)));
+                console.log(
+                  "Method 2 - URI decode result:",
+                  jsonStr.substring(0, 100)
+                );
+              } catch (e2) {
+                console.log("Method 2 failed:", e2.message);
+                throw new Error("Could not decode base64 data");
+              }
+            }
+
+            // Parse the JSON
+            const parsed = JSON.parse(jsonStr);
+            console.log("Successfully parsed JSON:", parsed);
+            return parsed;
+          } catch (e) {
+            console.error("Decoding error details:", e);
+            throw new Error(`Invalid QR data format: ${e.message}`);
+          }
+        }
+
+        function displayScannedData(data) {
+          if (!scanResultContainer || !scanResultDetails) return;
+
+          // Format the data for display with sections
+          let html = '<div class="scan-result-card">';
+
+          // Basic Information Section
+          html += '<div class="result-section"><h4>📋 Basic Information</h4>';
+          if (data.n)
+            html += `<div class="result-item"><span class="result-label">Name:</span> ${data.n}</div>`;
+          if (data.a)
+            html += `<div class="result-item"><span class="result-label">Aadhaar:</span> ${data.a.replace(
+              /\d{4}(?=\d)/g,
+              "****"
+            )}</div>`;
+          if (data.d)
+            html += `<div class="result-item"><span class="result-label">DOB:</span> ${data.d}</div>`;
+          if (data.g)
+            html += `<div class="result-item"><span class="result-label">Gender:</span> ${
+              data.g.charAt(0).toUpperCase() + data.g.slice(1)
+            }</div>`;
+          if (data.r)
+            html += `<div class="result-item"><span class="result-label">Address:</span> ${data.r}</div>`;
+          if (data.p)
+            html += `<div class="result-item"><span class="result-label">Phone:</span> ${data.p}</div>`;
+          if (data.e)
+            html += `<div class="result-item"><span class="result-label">Email:</span> ${data.e}</div>`;
+          html += "</div>";
+
+          // Mahakumbh Registration Section
+          if (data.rt) {
+            html +=
+              '<div class="result-section"><h4>🕉️ Mahakumbh Registration</h4>';
+            html += `<div class="result-item"><span class="result-label">Registration Type:</span> ${
+              data.rt.charAt(0).toUpperCase() + data.rt.slice(1)
+            }</div>`;
+            html += "</div>";
+          }
+
+          // Emergency Contact Section
+          if (data.en || data.ep || data.er) {
+            html += '<div class="result-section"><h4>🚨 Emergency Contact</h4>';
+            if (data.en)
+              html += `<div class="result-item"><span class="result-label">Contact Name:</span> ${data.en}</div>`;
+            if (data.ep)
+              html += `<div class="result-item"><span class="result-label">Contact Phone:</span> ${data.ep}</div>`;
+            if (data.er)
+              html += `<div class="result-item"><span class="result-label">Relation:</span> ${data.er}</div>`;
+            html += "</div>";
+          }
+
+          // QR Information Section
+          if (data.t || data.v) {
+            html += '<div class="result-section"><h4>ℹ️ QR Information</h4>';
+            if (data.t) {
+              const date = new Date(data.t);
+              html += `<div class="result-item"><span class="result-label">Generated:</span> ${date.toLocaleString()}</div>`;
+            }
+            if (data.v)
+              html += `<div class="result-item"><span class="result-label">Version:</span> ${data.v}</div>`;
+            html += "</div>";
+          }
+
+          html += "</div>";
+          scanResultDetails.innerHTML = html;
+          scanResultContainer.classList.remove("hidden");
+        }
+
+        function showVerificationResults(data) {
+          if (!resultsCard || !resultsContent) return;
+
+          // Show detailed verification results
+          let html = '<div class="verification-info">';
+          html +=
+            '<div class="verification-status success">✅ QR Code Verified Successfully</div>';
+
+          // Basic Information
+          html += '<div class="user-details">';
+          html += `<h4>👤 Personal Information</h4>`;
+          if (data.n) html += `<p><strong>Full Name:</strong> ${data.n}</p>`;
+          if (data.a)
+            html += `<p><strong>Aadhaar:</strong> ${data.a.replace(
+              /\d{4}(?=\d)/g,
+              "****"
+            )}</p>`;
+          if (data.d)
+            html += `<p><strong>Date of Birth:</strong> ${data.d}</p>`;
+          if (data.g)
+            html += `<p><strong>Gender:</strong> ${
+              data.g.charAt(0).toUpperCase() + data.g.slice(1)
+            }</p>`;
+          if (data.r) html += `<p><strong>Address:</strong> ${data.r}</p>`;
+          if (data.p) html += `<p><strong>Phone:</strong> ${data.p}</p>`;
+          if (data.e) html += `<p><strong>Email:</strong> ${data.e}</p>`;
+          html += "</div>";
+
+          // Mahakumbh Registration Information
+          if (data.rt) {
+            html += '<div class="user-details">';
+            html += `<h4>🕉️ Mahakumbh Registration</h4>`;
+            html += `<p><strong>Registration Type:</strong> ${
+              data.rt.charAt(0).toUpperCase() + data.rt.slice(1)
+            }</p>`;
+            html += "</div>";
+          }
+
+          // Emergency Contact Information
+          if (data.en || data.ep || data.er) {
+            html += '<div class="user-details">';
+            html += `<h4>🚨 Emergency Contact</h4>`;
+            if (data.en)
+              html += `<p><strong>Contact Name:</strong> ${data.en}</p>`;
+            if (data.ep)
+              html += `<p><strong>Contact Phone:</strong> ${data.ep}</p>`;
+            if (data.er) html += `<p><strong>Relation:</strong> ${data.er}</p>`;
+            html += "</div>";
+          }
+
+          // QR Metadata
+          if (data.t || data.v) {
+            html += '<div class="user-details">';
+            html += `<h4>ℹ️ QR Information</h4>`;
+            if (data.t) {
+              const date = new Date(data.t);
+              html += `<p><strong>QR Generated:</strong> ${date.toLocaleString()}</p>`;
+            }
+            if (data.v) html += `<p><strong>Version:</strong> ${data.v}</p>`;
+            html += "</div>";
+          }
+
+          html += "</div>";
+
+          resultsContent.innerHTML = html;
+          resultsCard.classList.remove("hidden");
+
+          // Set up fingerprint simulation
+          setupFingerprintSimulation();
+        }
+
+        function setupFingerprintSimulation() {
+          const fingerprintBtn = document.getElementById("simulateFingerprint");
+          const verificationStatus =
+            document.getElementById("verificationStatus");
+
+          if (!fingerprintBtn || !verificationStatus) return;
+
+          fingerprintBtn.onclick = function () {
+            fingerprintBtn.disabled = true;
+            fingerprintBtn.textContent = "Scanning...";
+            verificationStatus.classList.remove("hidden");
+            verificationStatus.innerHTML =
+              '<div class="scanning">🔍 Scanning fingerprint...</div>';
+
+            // Simulate fingerprint scanning delay
+            setTimeout(() => {
+              const isMatch = Math.random() > 0.2; // 80% success rate for demo
+
+              if (isMatch) {
+                verificationStatus.innerHTML =
+                  '<div class="success">✅ Fingerprint Matched! Access Granted</div>';
+                verificationStatus.className = "status success";
+              } else {
+                verificationStatus.innerHTML =
+                  '<div class="error">❌ Fingerprint Not Matched! Access Denied</div>';
+                verificationStatus.className = "status error";
+              }
+
+              fingerprintBtn.disabled = false;
+              fingerprintBtn.textContent = "Try Again";
+            }, 2000);
+          };
+        }
+      })();
+    </script>
+
+    <style>
+      /* Enhanced QR Result Styling */
+      .result-section {
+        margin-bottom: 20px;
+        padding: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+      }
+
+      .result-section h4 {
+        margin: 0 0 12px 0;
+        color: #333;
+        font-size: 16px;
+        font-weight: 600;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+      }
+
+      .result-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .result-item:last-child {
+        border-bottom: none;
+      }
+
+      .result-label {
+        font-weight: 600;
+        color: #555;
+        min-width: 120px;
+      }
+
+      .verification-status.success {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .user-details {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid #007bff;
+      }
+
+      .user-details h4 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .user-details p {
+        margin: 8px 0;
+        line-height: 1.5;
+      }
+
+      .user-details strong {
+        color: #555;
+        min-width: 140px;
+        display: inline-block;
+      }
+
+      /* Language Toggle Styling */
+      .language-toggle {
+        display: flex;
+        gap: 5px;
+      }
+
+      .language-btn {
+        padding: 8px 16px;
+        border: 2px solid #007bff;
+        background: transparent;
+        color: #007bff;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        min-width: 80px;
+      }
+
+      .language-btn:hover {
+        background: #007bff;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+      }
+
+      .language-btn.active {
+        background: #007bff;
+        color: white;
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.4);
+      }
+
+      .language-btn.active:hover {
+        background: #0056b3;
+        border-color: #0056b3;
+      }
+
+      /* File upload area styling for QR upload */
+      .file-upload-area {
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: #f9f9f9;
+      }
+
+      .file-upload-area:hover {
+        border-color: #007bff;
+        background: #f0f8ff;
+      }
+
+      .file-upload-area.dragover {
+        border-color: #28a745;
+        background: #f0fff0;
+      }
+    </style>
+  </body>
+</html>

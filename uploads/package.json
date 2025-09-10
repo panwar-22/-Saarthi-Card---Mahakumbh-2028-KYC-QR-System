@@ -1,0 +1,53 @@
+{
+  "name": "mahakumbh-2028-kyc-system",
+  "version": "1.0.0",
+  "description": "Digital KYC registration system for Mahakumbh 2028 with secure QR code generation, multi-language support, and offline verification capabilities for pilgrim identity management.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init-db": "node scripts/init-db.js",
+    "db-backup": "node scripts/backup-db.js",
+    "db-restore": "node scripts/restore-db.js",
+    "db-migrate": "node scripts/migrate-db.js",
+    "db-query": "node scripts/query-db.js",
+    "test": "node test-system.js"
+  },
+  "keywords": [
+    "kyc",
+    "qr-code",
+    "mahakumbh",
+    "digital-identity",
+    "registration",
+    "verification",
+    "pilgrim-management",
+    "offline-system",
+    "multi-language",
+    "biometric"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5",
+    "qrcode": "^1.5.3",
+    "sqlite3": "^5.1.6",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/mahakumbh-2028-kyc-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/mahakumbh-2028-kyc-system/issues"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/mahakumbh-2028-kyc-system#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
